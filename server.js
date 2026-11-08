@@ -15,8 +15,14 @@ function checkKeyInExcel(inputKey) {
     const sheetName = workbook.SheetNames[0];
     const data = xlsx.utils.sheet_to_json(workbook.Sheets[sheetName]);
     
-    // Check karein ki key Excel me match ho rahi hai ya nahi
-    const found = data.find(row => String(row.license_key).trim() === String(inputKey).trim());
+    // Check karein ki key match ho Rahi hai AUR uska status strictly 'Active' hai
+    const found = data.find(row => 
+      row.license_key && 
+      String(row.license_key).trim() === String(inputKey).trim() &&
+      row.status && 
+      String(row.status).trim().toLowerCase() === 'active'
+    );
+    
     return !!found;
   } catch (err) {
     console.error('Excel read error:', err);
